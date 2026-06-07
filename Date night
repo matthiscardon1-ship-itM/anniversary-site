@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ons 1-Jarig Jubileum ❤️</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+body{
+  background:linear-gradient(180deg,#fff5f8,#ffdce8);
+  min-height:100vh;
+  overflow-x:hidden;
+  color:#333;
+}
+
+.screen{
+  display:none;
+  min-height:100vh;
+  padding:30px;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+
+.active{
+  display:flex;
+}
+
+h1{
+  text-align:center;
+  margin-bottom:15px;
+}
+
+.big-heart{
+  font-size:90px;
+  animation:pulse 1.3s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.2);}
+  100%{transform:scale(1);}
+}
+
+.countdown{
+  margin:20px 0;
+  font-size:22px;
+  font-weight:bold;
+}
+
+.btn{
+  border:none;
+  padding:15px 30px;
+  border-radius:15px;
+  cursor:pointer;
+  font-size:18px;
+  margin:10px;
+}
+
+.yes{
+  background:#ff5d8f;
+  color:white;
+}
+
+.no{
+  background:white;
+}
+
+.activities{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+  width:100%;
+  max-width:1000px;
+}
+
+.card{
+  background:white;
+  border-radius:20px;
+  padding:20px;
+  cursor:pointer;
+  transition:.3s;
+  box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+.selected{
+  border:3px solid #ff5d8f;
+}
+
+.summary{
+  background:white;
+  padding:25px;
+  border-radius:20px;
+  width:100%;
+  max-width:700px;
+}
+
+textarea,input{
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #ddd;
+  margin-top:10px;
+  margin-bottom:20px;
+}
+
+.love-letter{
+  margin-top:20px;
+  padding:15px;
+  background:#fff0f5;
+  border-radius:15px;
+}
+
+.heart{
+  position:fixed;
+  bottom:-50px;
+  font-size:20px;
+  animation:float 6s linear forwards;
+}
+
+@keyframes float{
+  from{
+    transform:translateY(0);
+    opacity:1;
+  }
+  to{
+    transform:translateY(-110vh);
+    opacity:0;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- SCHERM 1 -->
+
+<section id="screen1" class="screen active">
+  <div class="big-heart">❤️</div>
+
+  <h1>Wil jij mijn date zijn?</h1>
+
+  <h2>1 Augustus 2026</h2>
+
+  <div class="countdown" id="countdown"></div>
+
+  <button class="btn yes" onclick="showScreen(2)">
+    Ja, natuurlijk!
+  </button>
+
+  <button id="noBtn" class="btn no">
+    Nee 😏
+  </button>
+</section>
+
+<!-- SCHERM 2 -->
+
+<section id="screen2" class="screen">
+
+  <h1>Kies onze activiteit ❤️</h1>
+
+  <div class="activities" id="activities"></div>
+
+  <button
+    id="continueBtn"
+    class="btn yes"
+    style="display:none"
+    onclick="showResult()">
+    Dit wil ik!
+  </button>
+
+</section>
+
+<!-- SCHERM 3 -->
+
+<section id="screen3" class="screen">
+
+  <h1>🎉 Geweldig! 🎉</h1>
+
+  <h2 id="resultActivity"></h2>
+
+  <button
+    class="btn yes"
+    onclick="showScreen(4)">
+    Stuur een berichtje
+  </button>
+
+</section>
+
+<!-- SCHERM 4 -->
+
+<section id="screen4" class="screen">
+
+  <div class="summary" id="formPart">
+
+    <h2>Berichtje voor hem ❤️</h2>
+
+    <textarea
+      id="message"
+      maxlength="300"
+      rows="5"></textarea>
+
+    <h2>Iets extra's?</h2>
+
+    <input
+      id="extra"
+      maxlength="200"
+      placeholder="Bijvoorbeeld: daarna een ijsje 🍦">
+
+    <button
+      class="btn yes"
+      onclick="generateSummary()">
+      Bekijk samenvatting
+    </button>
+
+  </div>
+
+  <div
+    class="summary"
+    id="summaryPart"
+    style="display:none">
+  </div>
+
+</section>
+
+<script>
+
+const activities = [
+"🥩 Mozart Ribsrestaurant ⭐",
+"🎬 Bioscoop",
+"🎳 Bowlen",
+"🔐 Escape Room",
+"🌿 Picknick",
+"💆 Spa & Sauna",
+"🎢 Pretpark",
+"🍣 Sushi eten"
+];
+
+let selectedActivity = "";
+
+function showScreen(number){
+  document.querySelectorAll(".screen")
+    .forEach(s=>s.classList.remove("active"));
+
+  document
+    .getElementById("screen"+number)
+    .classList.add("active");
+}
+
+const activityContainer =
+document.getElementById("activities");
+
+activities.forEach(activity=>{
+
+  const card = document.createElement("div");
+
+  card.className="card";
+
+  card.innerHTML=`
+    <h3>${activity}</h3>
+  `;
+
+  card.onclick=()=>{
+    document.querySelectorAll(".card")
+      .forEach(c=>c.classList.remove("selected"));
+
+    card.classList.add("selected");
+
+    selectedActivity = activity;
+
+    document.getElementById(
+      "continueBtn"
+    ).style.display="block";
+  };
+
+  activityContainer.appendChild(card);
+});
+
+function showResult(){
+
+  document.getElementById(
+    "resultActivity"
+  ).innerText =
+    "We gaan naar " + selectedActivity;
+
+  launchHearts();
+
+  showScreen(3);
+}
+
+function generateSummary(){
+
+  const message =
+  document.getElementById("message").value;
+
+  const extra =
+  document.getElementById("extra").value;
+
+  document.getElementById(
+    "formPart"
+  ).style.display="none";
+
+  const summary =
+  document.getElementById("summaryPart");
+
+  summary.style.display="block";
+
+  summary.innerHTML = `
+    <h2>📅 1 Augustus 2026</h2>
+
+    <p><strong>⭐ Activiteit:</strong>
+    ${selectedActivity}</p>
+
+    ${
+      message
+      ? `<p><strong>💬 Bericht:</strong><br>${message}</p>`
+      : ""
+    }
+
+    ${
+      extra
+      ? `<p><strong>✨ Extra:</strong><br>${extra}</p>`
+      : ""
+    }
+
+    <div class="love-letter">
+      <h3>❤️ Liefdesbriefje</h3>
+      <p>
+      Mijn liefste Océane,<br><br>
+
+      Dank je voor alle mooie momenten,
+      het lachen, de herinneringen en
+      alles wat we samen hebben opgebouwd.
+
+      Ik kijk uit naar nog veel meer
+      avonturen samen.
+
+      Ik hou van je ❤️
+      </p>
+    </div>
+
+    <br>
+
+    <h3>
+    📸 Maak een screenshot en stuur dit!
+    </h3>
+  `;
+}
+
+function launchHearts(){
+
+  for(let i=0;i<30;i++){
+
+    setTimeout(()=>{
+
+      const heart =
+      document.createElement("div");
+
+      heart.className="heart";
+      heart.innerHTML="❤️";
+
+      heart.style.left =
+      Math.random()*100+"vw";
+
+      heart.style.fontSize =
+      15 + Math.random()*35 + "px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(()=>{
+        heart.remove();
+      },6000);
+
+    },i*120);
+  }
+}
+
+const noBtn =
+document.getElementById("noBtn");
+
+const noTexts = [
+"Nee 😏",
+"Nope 😜",
+"Probeer het maar 😂",
+"Echt niet 😆",
+"Je moet JA zeggen ❤️"
+];
+
+noBtn.addEventListener("mouseenter",()=>{
+  moveNoButton();
+});
+
+noBtn.addEventListener("click",()=>{
+  moveNoButton();
+});
+
+function moveNoButton(){
+
+  noBtn.innerText =
+  noTexts[Math.floor(
+    Math.random()*noTexts.length
+  )];
+
+  noBtn.style.position="absolute";
+  noBtn.style.left =
+    Math.random()*80+"vw";
+  noBtn.style.top =
+    Math.random()*80+"vh";
+}
+
+function updateCountdown(){
+
+  const target =
+  new Date("2026-08-01T00:00:00");
+
+  const now = new Date();
+
+  const diff =
+  target - now;
+
+  const days =
+  Math.floor(diff/(1000*60*60*24));
+
+  const hours =
+  Math.floor(
+  (diff/(1000*60*60))%24);
+
+  const minutes =
+  Math.floor(
+  (diff/(1000*60))%60);
+
+  const seconds =
+  Math.floor(
+  (diff/1000)%60);
+
+  document.getElementById(
+    "countdown"
+  ).innerText =
+  `${days} dagen ${hours} uur ${minutes} min ${seconds} sec`;
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+setInterval(()=>{
+
+  const heart =
+  document.createElement("div");
+
+  heart.className="heart";
+  heart.innerHTML="💖";
+
+  heart.style.left =
+  Math.random()*100+"vw";
+
+  document.body.appendChild(heart);
+
+  setTimeout(()=>{
+    heart.remove();
+  },6000);
+
+},700);
+
+</script>
+
+</body>
+</html>
